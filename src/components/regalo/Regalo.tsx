@@ -16,17 +16,18 @@ const HUMOS = Array.from({ length: 14 }, (_, i) => {
   };
 });
 
-export function Regalo() {
+export function Regalo({ onCarta }: { onCarta: () => void }) {
   const [estado, setEstado] = useState<Estado>("cerrado");
 
   const abrir = () => {
     if (estado !== "cerrado") return;
     setEstado("abriendo");
     window.setTimeout(() => setEstado("carta"), 750);
+    window.setTimeout(onCarta, 2600);
   };
 
   return (
-    <section className="relative flex h-dvh snap-start items-center justify-center overflow-hidden">
+    <section className="absolute inset-0 flex items-center justify-center overflow-hidden pb-[9.5rem] pt-[6dvh]">
       {estado !== "carta" ? (
         <div className="relative flex flex-col items-center">
           <button
@@ -39,17 +40,17 @@ export function Regalo() {
               src={regalo.url}
               alt=""
               draggable={false}
-              className="pixelado block w-[46vw] max-w-[220px] drop-shadow-[var(--shadow-glow)]"
+              className="pixelado block w-[34vw] max-w-[150px] drop-shadow-[var(--shadow-glow)]"
             />
           </button>
           {estado === "cerrado" ? (
-            <span className="sombra-regalo mt-2 block h-4 w-40 rounded-[100%] bg-ink blur-md" />
+            <span className="sombra-regalo mt-2 block h-3 w-28 rounded-[100%] bg-ink blur-md" />
           ) : null}
         </div>
       ) : null}
 
       {estado !== "cerrado" ? (
-        <div className="pointer-events-none absolute left-1/2 top-1/2 z-10">
+        <div className="pointer-events-none absolute left-1/2 top-[42%] z-10">
           {HUMOS.map((h, i) => (
             <span
               key={i}
@@ -70,7 +71,7 @@ export function Regalo() {
       ) : null}
 
       {estado === "carta" ? (
-        <div className="absolute inset-x-0 top-0 flex h-[calc(100dvh-4.5rem)] items-center justify-center p-2">
+        <div className="absolute inset-x-0 top-0 flex h-[calc(100dvh-9.5rem)] items-center justify-center px-3 pt-3">
           <span className="brillo-carta absolute size-72 rounded-full bg-primary/40 blur-3xl" />
           <img
             src={carta.url}

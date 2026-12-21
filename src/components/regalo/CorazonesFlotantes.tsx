@@ -14,6 +14,7 @@ type Explosion = { id: number; x: number; y: number };
 type Frase = { id: number; texto: string; y: number };
 
 const CANTIDAD = 7;
+const CANTIDAD_FINAL = 16;
 let contador = 0;
 
 function nuevoCorazon(carril: number, esperaMax: number): Corazon {
@@ -35,7 +36,20 @@ const PARTICULAS = Array.from({ length: 12 }, (_, i) => {
   return { dx: Math.cos(angulo) * dist, dy: Math.sin(angulo) * dist, tam: i % 2 === 0 ? 10 : 7 };
 });
 
-export function CorazonesFlotantes() {
+function corazonQueCae(carril: number): Corazon {
+  contador += 1;
+  const ancho = 100 / CANTIDAD_FINAL;
+  return {
+    id: contador,
+    izquierda: carril * ancho + Math.random() * (ancho - 3),
+    tam: 12 + Math.random() * 9,
+    dur: 9 + Math.random() * 8,
+    espera: Math.random() * 9,
+    vaiven: (Math.random() - 0.5) * 40,
+  };
+}
+
+export function CorazonesFlotantes({ final }: { final: boolean }) {
   const capa = useRef<HTMLDivElement>(null);
   const [corazones, setCorazones] = useState<Corazon[]>([]);
   const [explosiones, setExplosiones] = useState<Explosion[]>([]);
@@ -43,8 +57,12 @@ export function CorazonesFlotantes() {
   const ultima = useRef(-1);
 
   useEffect(() => {
-    setCorazones(Array.from({ length: CANTIDAD }, (_, i) => nuevoCorazon(i, 10)));
-  }, []);
+    setCorazones(
+      final
+        ? Array.from({ length: CANTIDAD_FINAL }, (_, i) => corazonQueCae(i))
+        : Array.from({ length: CANTIDAD }, (_, i) => nuevoCorazon(i, 10)),
+    );
+  }, [final]);
 
   const explotar = useCallback((e: MouseEvent<HTMLButtonElement>, carril: number) => {
     e.stopPropagation();
@@ -68,6 +86,32 @@ export function CorazonesFlotantes() {
 
     setCorazones((lista) => lista.map((c, i) => (i === carril ? nuevoCorazon(carril, 2.5) : c)));
   }, []);
+
+  if (final) {
+    return (
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        {corazones.map((c) => (
+          <img
+            key={c.id}
+            src={corazon.url}
+            alt=""
+            draggable={false}
+            className="corazon-cae pixelado absolute top-0"
+            style={
+              {
+                left: `${c.izquierda}%`,
+                width: c.tam,
+                height: c.tam,
+                "--dur": `${c.dur}s`,
+                "--espera": `${c.espera}s`,
+                "--vaiven": `${c.vaiven}px`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div ref={capa} className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
