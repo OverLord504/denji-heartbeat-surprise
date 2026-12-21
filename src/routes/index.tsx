@@ -1,23 +1,48 @@
 import { createFileRoute } from "@tanstack/react-router";
+import fondo from "@/assets/fondo.jpg.asset.json";
+import { CorazonesFlotantes } from "@/components/regalo/CorazonesFlotantes";
+import { Medidor } from "@/components/regalo/Medidor";
+import { MusicaYLetra } from "@/components/regalo/MusicaYLetra";
+import { Portada } from "@/components/regalo/Portada";
+import { Regalo } from "@/components/regalo/Regalo";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Para ti, mi amor — un regalo para Lucía Valeria" },
+      {
+        name: "description",
+        content: "Te hice este regalo: esta es mi arte y tú vives en ella.",
+      },
+      { property: "og:title", content: "Para ti, mi amor" },
+      {
+        property: "og:description",
+        content: "Te hice este regalo: esta es mi arte y tú vives en ella.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
+    <div className="relative mx-auto h-dvh max-w-[480px] overflow-hidden bg-paper shadow-[var(--shadow-soft)]">
       <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+        src={fondo.url}
+        alt=""
+        fetchPriority="high"
+        draggable={false}
+        className="absolute inset-0 size-full object-cover"
       />
+      <main className="sin-barra absolute inset-0 snap-y snap-mandatory overflow-y-auto overscroll-contain">
+        <Portada />
+        <Medidor />
+        <Regalo />
+      </main>
+      <CorazonesFlotantes />
+      <MusicaYLetra />
     </div>
   );
 }
