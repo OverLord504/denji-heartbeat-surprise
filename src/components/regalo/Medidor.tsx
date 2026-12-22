@@ -68,7 +68,7 @@ export function Medidor() {
     <section className="absolute inset-0 flex flex-col items-center pb-[9.5rem] pt-[15dvh]">
       <svg
         viewBox="0 0 400 250"
-        className="block w-[76%] touch-none select-none overflow-visible"
+        className="block w-[76%] touch-none select-none overflow-visible outline-hidden"
         role="slider"
         aria-label="Medidor de amor"
         aria-valuemin={MIN_AMOR}
