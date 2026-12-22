@@ -1,8 +1,8 @@
 import { useRef, useState, type PointerEvent } from "react";
-import serio from "@/assets/denji-serio.png.asset.json";
-import sonrisa from "@/assets/denji-sonrisa.png.asset.json";
-import flor from "@/assets/denji-flor.png.asset.json";
-import ramo from "@/assets/denji-ramo.png.asset.json";
+import triste from "@/assets/medidor-triste.jpg.asset.json";
+import serio from "@/assets/medidor-serio.jpg.asset.json";
+import feliz from "@/assets/medidor-feliz.jpg.asset.json";
+import enamorado from "@/assets/medidor-enamorado.jpg.asset.json";
 import {
   MAX_AMOR,
   MIN_AMOR,
@@ -21,10 +21,10 @@ const FIN = 16;
 const TRAMOS = 7;
 
 const DENJIS: Record<EtapaDenji, { src: string; alt: string }> = {
+  triste: { src: triste.url, alt: "Denji triste" },
   serio: { src: serio.url, alt: "Denji serio" },
-  sonrisa: { src: sonrisa.url, alt: "Denji sonriendo" },
-  flor: { src: flor.url, alt: "Denji regalando una flor" },
-  enamorado: { src: ramo.url, alt: "Denji enamorado con su ramo" },
+  feliz: { src: feliz.url, alt: "Denji feliz" },
+  enamorado: { src: enamorado.url, alt: "Denji enamorado" },
 };
 
 function punto(r: number, grados: number): [number, number] {
@@ -65,10 +65,13 @@ export function Medidor() {
   const denji = DENJIS[etapa];
 
   return (
-    <section className="absolute inset-0 flex flex-col items-center pb-[9.5rem] pt-[15dvh]">
+    <section className="absolute inset-0 flex flex-col items-center pb-[9.5rem] pt-[13dvh]">
+      <h2 className="halo-texto mb-1 text-center font-display text-[1.7rem] leading-none text-ink">
+        ¿cuánto me <span className="text-primary">amas</span>?
+      </h2>
       <svg
         viewBox="0 0 400 250"
-        className="block w-[76%] touch-none select-none overflow-visible outline-hidden"
+        className="block w-[70%] touch-none select-none overflow-visible outline-hidden"
         role="slider"
         aria-label="Medidor de amor"
         aria-valuemin={MIN_AMOR}
@@ -145,7 +148,6 @@ export function Medidor() {
         {porcentaje}
         <span className="text-3xl">%</span>
       </p>
-      <p className="halo-texto mt-1 text-center font-hand text-xl text-ink">de amor por ti</p>
 
       <div className="relative mt-2 min-h-0 w-full flex-1">
         <img
@@ -153,7 +155,7 @@ export function Medidor() {
           src={denji.src}
           alt={denji.alt}
           draggable={false}
-          className="cambio-denji absolute inset-x-0 bottom-0 mx-auto h-full max-w-[58%] object-contain object-bottom drop-shadow-[var(--shadow-soft)]"
+          className="cambio-denji absolute inset-x-0 bottom-0 mx-auto aspect-square h-full max-w-[70%] rounded-2xl border-4 border-paper object-cover shadow-[var(--shadow-soft)]"
         />
         {/* precarga para que el cambio sea instantáneo */}
         <div className="hidden">
