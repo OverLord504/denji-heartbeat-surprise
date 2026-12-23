@@ -71,13 +71,13 @@ export function Regalo({ onCarta }: { onCarta: () => void }) {
       ) : null}
 
       {estado === "carta" ? (
-        <div className="absolute inset-x-0 top-0 flex h-[calc(100dvh-9.5rem)] items-center justify-center px-3 pt-3">
+        <div className="sin-barra absolute inset-x-0 top-0 flex h-[calc(100dvh-9.5rem)] items-start justify-center overflow-y-auto px-2 pt-2">
           <span className="brillo-carta absolute size-72 rounded-full bg-primary/40 blur-3xl" />
           <img
             src={carta.url}
             alt="Carta: My Love, my girl"
             draggable={false}
-            className="carta-aparece relative max-h-full max-w-full rounded-2xl border border-border object-contain shadow-[var(--shadow-soft)]"
+            className="carta-aparece relative h-auto w-[min(100%,calc((100dvh-9.5rem)*0.731))] rounded-2xl border border-border shadow-[var(--shadow-soft)]"
           />
         </div>
       ) : null}
